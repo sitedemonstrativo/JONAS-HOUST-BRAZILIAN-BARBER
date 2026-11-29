@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JONAS HOUST | BRAZILIAN BARBER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'premium-black': '#0B0B0C',
+                        'premium-card': '#141417',
+                        'premium-border': '#27272A',
+                        'premium-gold': '#D4AF37',
+                        'premium-gold-light': '#E8C96A',
+                        'premium-gray': '#A1A1AA',
+                    },
+                    fontFamily: {
+                        'display': ['Cinzel', 'serif'],
+                        'body': ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0B0C;
+            color: #F4F4F5;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+        .font-display { font-family: 'Cinzel', serif; }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F5E7A3 50%, #B8942A 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .gold-border-glow {
+            box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.3), 0 0 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .hero-bg {
+            background:
+                radial-gradient(ellipse at 20% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 55%),
+                radial-gradient(ellipse at 80% 70%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #0B0B0C 0%, #0F0F11 100%);
+        }
+        .noise-overlay {
+            position: absolute;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .navbar-scrolled {
+            background-color: rgba(11, 11, 12, 0.95) !important;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #D4AF37, transparent);
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #E8C96A 50%, #B8942A 100%);
+            color: #0B0B0C;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-gold:hover {
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.6), 0 0 60px rgba(212, 175, 55, 0.3);
+            transform: translateY(-2px);
+        }
+        .btn-gold::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s ease;
+        }
+        .btn-gold:hover::before {
+            left: 100%;
+        }
+        .btn-outline-gold {
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            color: #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            border-color: #D4AF37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+        .whatsapp-float {
+            animation: pulse-whatsapp 2.5s infinite;
+        }
+        @keyframes pulse-whatsapp {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+        }
+        .carousel-track {
+            transition: transform 0.5s ease-in-out;
+        }
+        .dot-active {
+            background-color: #D4AF37 !important;
+            width: 24px !important;
+        }
+        .star-gold { color: #D4AF37; }
+        .map-container iframe {
+            filter: grayscale(100%) invert(92%) contrast(85%);
+        }
+        ::selection {
+            background-color: #D4AF37;
+            color: #0B0B0C;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0B0C; }
+        ::-webkit-scrollbar-thumb { background: #27272A; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+        html { scroll-behavior: smooth; }
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        @media (min-width: 640px) {
+            .logo-img { width: 56px; height: 56px; }
+        }
+    </style>
+</head>
+<body class="font-body antialiased">
+
+    <!-- ============ NAVBAR ============ -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 backdrop-blur-md bg-black/40 border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <img src="1795977508698.jpg" alt="Logo Jonas Houst Brazilian Barber" class="logo-img shadow-lg shadow-black/50 group-hover:border-premium-gold transition-colors duration-300">
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display text-lg sm:text-xl lg:text-2xl font-bold tracking-[0.15em] text-white group-hover:text-premium-gold transition-colors duration-300">JONAS HOUST</span>
+                        <span class="text-[8px] sm:text-[9px] lg:text-[10px] tracking-[0.4em] text-premium-gold font-semibold mt-1">BRAZILIAN BARBER</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <div class="hidden lg:flex items-center gap-7">
+                    <a href="#inicio" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Início</a>
+                    <a href="#historia" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">A História</a>
+                    <a href="#servicos" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Serviços</a>
+                    <a href="#academia" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Academia</a>
+                    <a href="#estrutura" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Estrutura</a>
+                    <a href="#avaliacoes" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Avaliações</a>
+                    <a href="#localizacao" class="text-sm text-gray-300 hover:text-premium-gold transition-colors duration-300 font-medium">Localização</a>
+                </div>
+
+                <!-- CTA + Mobile Menu -->
+                <div class="flex items-center gap-3">
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 btn-gold px-5 py-2.5 rounded-full font-semibold text-sm">
+                        <i class="fab fa-whatsapp text-lg"></i>
+                        <span>Agendar Horário</span>
+                    </a>
+                    <button id="menuToggle" class="lg:hidden text-white p-2 rounded-lg hover:bg-white/5 transition" aria-label="Abrir menu">
+                        <i id="menuIcon" class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="lg:hidden hidden bg-premium-black/98 backdrop-blur-xl border-t border-premium-border">
+            <div class="px-6 py-6 flex flex-col gap-4">
+                <a href="#inicio" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Início</a>
+                <a href="#historia" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">A História</a>
+                <a href="#servicos" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Serviços</a>
+                <a href="#academia" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Academia</a>
+                <a href="#estrutura" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Estrutura</a>
+                <a href="#avaliacoes" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Avaliações</a>
+                <a href="#localizacao" class="mobile-link text-gray-300 hover:text-premium-gold transition-colors py-2 border-b border-white/5 font-medium">Localização</a>
+                <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-gold flex items-center justify-center gap-2 px-5 py-3 rounded-full font-semibold text-sm mt-2">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                    <span>Agendar Horário</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <section id="inicio" class="relative hero-bg min-h-screen flex items-center pt-20 overflow-hidden">
+        <div class="noise-overlay"></div>
+        <!-- Decorative elements -->
+        <div class="absolute top-1/4 left-0 w-96 h-96 bg-premium-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-premium-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-20 right-10 text-premium-gold/10 text-[180px] font-display leading-none pointer-events-none select-none hidden md:block">JH</div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
+            <div class="max-w-4xl mx-auto text-center">
+                <!-- Badge -->
+                <div class="reveal inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 border border-premium-gold/30 bg-premium-gold/5 rounded-full px-4 sm:px-5 py-2 mb-8 text-xs sm:text-sm">
+                    <span class="text-white font-medium">🇬🇧 EXPERIÊNCIA & FORMAÇÃO EM LONDRES</span>
+                    <span class="text-premium-gold">•</span>
+                    <span class="text-premium-gold font-semibold">⭐ 4,9 NO GOOGLE</span>
+                </div>
+
+                <!-- H1 -->
+                <h1 class="reveal font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-tight mb-6 text-white">
+                    A Sofisticação das Barbearias de <span class="gold-gradient">Londres</span> em Santo Antônio da Platina.
+                </h1>
+
+                <!-- Subheadline -->
+                <p class="reveal text-base sm:text-lg text-gray-400 max-w-2xl mx-auto leading-relaxed mb-10">
+                    9 anos transformando estilos. Cortes europeus, visagismo de precisão e um ambiente exclusivo onde você se sente em casa.
+                </p>
+
+                <!-- Buttons -->
+                <div class="reveal flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-gold w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-base">
+                        <i class="fab fa-whatsapp text-xl"></i>
+                        Agendar via WhatsApp
+                    </a>
+                    <a href="https://chat.inbarberapp.com/Jonashoustbrazilianbarber" target="_blank" rel="noopener" class="btn-outline-gold w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full font-bold text-base">
+                        <i class="fas fa-calendar-check"></i>
+                        Agendar via App
+                    </a>
+                </div>
+            </div>
+
+            <!-- Social Proof Bar -->
+            <div class="reveal grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 max-w-5xl mx-auto">
+                <div class="bg-premium-card/60 backdrop-blur-sm border border-premium-border rounded-xl p-5 text-center hover:border-premium-gold/40 transition-colors duration-300">
+                    <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient mb-1">+9 Anos</div>
+                    <div class="text-xs sm:text-sm text-gray-400 font-medium">de experiência</div>
+                </div>
+                <div class="bg-premium-card/60 backdrop-blur-sm border border-premium-border rounded-xl p-5 text-center hover:border-premium-gold/40 transition-colors duration-300">
+                    <div class="text-2xl mb-1">🇬🇧</div>
+                    <div class="font-display text-base sm:text-lg font-bold text-white mb-1">Londres, UK</div>
+                    <div class="text-[10px] sm:text-xs text-gray-400 font-medium leading-tight">Tony & Guy / Menspire</div>
+                </div>
+                <div class="bg-premium-card/60 backdrop-blur-sm border border-premium-border rounded-xl p-5 text-center hover:border-premium-gold/40 transition-colors duration-300">
+                    <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient mb-1">4,9 ★</div>
+                    <div class="text-xs sm:text-sm text-gray-400 font-medium">84+ avaliações</div>
+                </div>
+                <div class="bg-premium-card/60 backdrop-blur-sm border border-premium-border rounded-xl p-5 text-center hover:border-premium-gold/40 transition-colors duration-300">
+                    <div class="font-display text-2xl sm:text-3xl font-bold gold-gradient mb-1">2</div>
+                    <div class="text-xs sm:text-sm text-gray-400 font-medium">Unidades em SAP-PR</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SOBRE O FUNDADOR ============ -->
+    <section id="historia" class="py-24 bg-premium-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <!-- Card Visual -->
+                <div class="reveal relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-premium-gold/30 gold-border-glow p-1">
+                        <div class="bg-premium-card rounded-xl p-8 sm:p-10 relative overflow-hidden">
+                            <div class="absolute -top-10 -right-10 text-[120px] font-display text-premium-gold/5 select-none pointer-events-none">UK</div>
+                            <div class="flex items-center justify-center mb-8">
+                                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-premium-gold/20 to-premium-gold/5 border border-premium-gold/40 flex items-center justify-center">
+                                    <i class="fas fa-crown text-4xl text-premium-gold"></i>
+                                </div>
+                            </div>
+                            <div class="text-center mb-6">
+                                <div class="text-premium-gold text-xs tracking-[0.3em] font-bold mb-2">TRAJETÓRIA INTERNACIONAL</div>
+                                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white">Jonas Houst</h3>
+                            </div>
+                            <div class="space-y-4 text-sm">
+                                <div class="flex items-center justify-between border-b border-premium-border pb-3">
+                                    <span class="text-gray-400">Início da carreira</span>
+                                    <span class="text-premium-gold font-semibold">2017</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-premium-border pb-3">
+                                    <span class="text-gray-400">Londres, Inglaterra</span>
+                                    <span class="text-premium-gold font-semibold">~5 anos</span>
+                                </div>
+                                <div class="flex items-center justify-between border-b border-premium-border pb-3">
+                                    <span class="text-gray-400">Formação</span>
+                                    <span class="text-premium-gold font-semibold text-right">Tony & Guy<br>Menspire London</span>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-400">Base atual</span>
+                                    <span class="text-premium-gold font-semibold text-right">Parque Pavão III<br>Santo Antônio da Platina - PR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative badge -->
+                    <div class="absolute -bottom-5 -right-5 bg-premium-gold text-premium-black rounded-full w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center font-display font-bold shadow-xl">
+                        <span class="text-[10px] sm:text-xs tracking-wider">SINCE</span>
+                        <span class="text-xl sm:text-2xl leading-none">2017</span>
+                    </div>
+                </div>
+
+                <!-- Storytelling -->
+                <div class="reveal">
+                    <span class="text-premium-gold text-xs tracking-[0.3em] font-bold">A HISTÓRIA</span>
+                    <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-6 leading-tight">
+                        Tradição Londrina,<br><span class="gold-gradient">Essência Brasileira</span>
+                    </h2>
+                    <div class="gold-divider w-20 mb-8"></div>
+                    <div class="space-y-5 text-gray-400 leading-relaxed text-[15px] sm:text-base">
+                        <p>
+                            Jonas Houst iniciou sua trajetória na barbearia em <strong class="text-white">2017</strong> e passou quase <strong class="text-white">5 anos morando e se aperfeiçoando em Londres, na Inglaterra</strong>, onde absorveu o que há de mais refinado na barbearia masculina mundial.
+                        </p>
+                        <p>
+                            Sua formação inclui certificações e experiências ligadas às maiores referências do setor: <strong class="text-premium-gold">Tony & Guy</strong> e <strong class="text-premium-gold">Menspire London</strong> — nomes que definem tendências e padrões de excelência no universo da barbearia.
+                        </p>
+                        <p>
+                            Ao retornar a <strong class="text-white">Santo Antônio da Platina (PR)</strong>, trouxe uma proposta moderna e sofisticada inspirada no estilo londrino, inicialmente no bairro <strong class="text-white">Parque Pavão III</strong>. O sucesso foi imediato, consolidando a marca e viabilizando a inauguração de uma <strong class="text-premium-gold">segunda unidade</strong>.
+                        </p>
+                    </div>
+                    <div class="mt-8 flex flex-wrap items-center gap-3">
+                        <div class="flex items-center gap-2 bg-premium-card border border-premium-border rounded-full px-4 py-2">
+                            <i class="fas fa-award text-premium-gold"></i>
+                            <span class="text-xs text-gray-300 font-medium">Tony & Guy</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-premium-card border border-premium-border rounded-full px-4 py-2">
+                            <i class="fas fa-award text-premium-gold"></i>
+                            <span class="text-xs text-gray-300 font-medium">Menspire London</span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-premium-card border border-premium-border rounded-full px-4 py-2">
+                            <i class="fas fa-map-marker-alt text-premium-gold"></i>
+                            <span class="text-xs text-gray-300 font-medium">Londres • 5 anos</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ SERVIÇOS ============ -->
+    <section id="servicos" class="py-24 bg-gradient-to-b from-premium-black to-[#0F0F11] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-premium-gold text-xs tracking-[0.3em] font-bold">SERVIÇOS & EXPERIÊNCIAS</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-5">
+                    O Ritual Completo do <span class="gold-gradient">Cavalheiro Moderno</span>
+                </h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Cada serviço é executado com precisão técnica e a atenção aos detalhes que só a formação londrina proporciona.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="reveal service-card bg-premium-card border border-premium-border rounded-2xl p-7 flex flex-col">
+                    <div class="w-14 h-14 rounded-xl bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center mb-6">
+                        <i class="fas fa-scissors text-2xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3 leading-tight">Cortes Europeus & Visagismo</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow mb-6">
+                        Técnicas internacionais aprendidas em Londres adaptadas ao formato do seu rosto e estilo pessoal, além de cortes modernos e diferenciados.
+                    </p>
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-outline-gold text-sm font-semibold rounded-full px-5 py-2.5 inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Agendar
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="reveal service-card bg-premium-card border border-premium-border rounded-2xl p-7 flex flex-col" style="transition-delay: 0.1s;">
+                    <div class="w-14 h-14 rounded-xl bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center mb-6">
+                        <i class="fas fa-hot-tub-person text-2xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3 leading-tight">Barba & Barboterapia</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow mb-6">
+                        Ritual completo de cuidados com a barba, toalha quente, hidratação e relaxamento em um ambiente climatizado e temático.
+                    </p>
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-outline-gold text-sm font-semibold rounded-full px-5 py-2.5 inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Agendar
+                    </a>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="reveal service-card bg-premium-card border border-premium-border rounded-2xl p-7 flex flex-col" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 rounded-xl bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center mb-6">
+                        <i class="fas fa-wand-magic-sparkles text-2xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3 leading-tight">Prótese Capilar & Transformação</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow mb-6">
+                        Soluções avançadas para renovar a autoestima com visual 100% natural, conforto no dia a dia e resultado imediato.
+                    </p>
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-outline-gold text-sm font-semibold rounded-full px-5 py-2.5 inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Agendar
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="reveal service-card bg-premium-card border border-premium-border rounded-2xl p-7 flex flex-col" style="transition-delay: 0.3s;">
+                    <div class="w-14 h-14 rounded-xl bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center mb-6">
+                        <i class="fas fa-child text-2xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-white mb-3 leading-tight">Atendimento Infantil</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed flex-grow mb-6">
+                        Paciência, cuidado e estilo para crianças em um ambiente acolhedor e familiar.
+                    </p>
+                    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-outline-gold text-sm font-semibold rounded-full px-5 py-2.5 inline-flex items-center justify-center gap-2">
+                        <i class="fab fa-whatsapp"></i> Agendar
+                    </a>
+                </div>
+            </div>
+
+            <p class="reveal text-center text-xs sm:text-sm text-gray-500 italic mt-10 max-w-3xl mx-auto">
+                <i class="fas fa-info-circle text-premium-gold/60 mr-1"></i>
+                Atendemos por ordem de chegada (encaixes / walk-ins), mas recomendamos o agendamento prévio para sua maior comodidade.
+            </p>
+        </div>
+    </section>
+
+    <!-- ============ ACADEMIA ============ -->
+    <section id="academia" class="py-24 bg-premium-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="reveal relative bg-gradient-to-br from-premium-card to-[#0F0F11] border border-premium-gold/40 rounded-3xl p-8 sm:p-12 lg:p-16 overflow-hidden gold-border-glow">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-premium-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute -bottom-10 -right-10 text-[160px] font-display text-premium-gold/5 leading-none select-none hidden md:block pointer-events-none">EDU</div>
+
+                <div class="relative grid lg:grid-cols-3 gap-10 items-center">
+                    <div class="lg:col-span-2">
+                        <span class="inline-block text-premium-gold text-xs tracking-[0.3em] font-bold border border-premium-gold/40 rounded-full px-4 py-1.5 mb-6">
+                            BARBER & EDUCATOR
+                        </span>
+                        <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-5 leading-tight">
+                            Curso de Barbeiro:<br><span class="gold-gradient">Do Zero ao Profissional</span>
+                        </h2>
+                        <p class="text-gray-400 leading-relaxed mb-6 max-w-2xl">
+                            Capacitação completa comandada diretamente por Jonas Houst, unindo a didática brasileira às técnicas europeias de Londres. Ideal para iniciantes ou barbeiros que buscam elevar o nível técnico.
+                        </p>
+                        <div class="flex flex-wrap gap-3 mb-8">
+                            <div class="flex items-center gap-2 bg-premium-black/60 border border-premium-border rounded-full px-4 py-2">
+                                <i class="fas fa-laptop text-premium-gold"></i>
+                                <span class="text-sm text-gray-300 font-medium">100% Online</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-premium-black/60 border border-premium-border rounded-full px-4 py-2">
+                                <i class="fas fa-users text-premium-gold"></i>
+                                <span class="text-sm text-gray-300 font-medium">Turmas Presenciais</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-premium-black/60 border border-premium-border rounded-full px-4 py-2">
+                                <i class="fas fa-certificate text-premium-gold"></i>
+                                <span class="text-sm text-gray-300 font-medium">Certificado</span>
+                            </div>
+                        </div>
+                        <a href="https://pay.kiwify.com.br/fd9hGUD" target="_blank" rel="noopener" class="btn-gold inline-flex items-center gap-2.5 px-8 py-4 rounded-full font-bold text-base">
+                            <i class="fas fa-graduation-cap"></i>
+                            Quero Saber Mais Sobre o Curso
+                        </a>
+                    </div>
+                    <div class="hidden lg:flex justify-center">
+                        <div class="w-56 h-56 rounded-full border-2 border-premium-gold/30 flex items-center justify-center relative">
+                            <div class="absolute inset-3 rounded-full border border-premium-gold/20"></div>
+                            <div class="text-center">
+                                <i class="fas fa-user-graduate text-5xl text-premium-gold mb-3"></i>
+                                <div class="font-display text-sm text-premium-gold font-bold tracking-widest">ACADEMY</div>
+                                <div class="text-[10px] text-gray-500 tracking-widest mt-1">JONAS HOUST</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ ESTRUTURA ============ -->
+    <section id="estrutura" class="py-24 bg-gradient-to-b from-premium-black to-[#0F0F11]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <span class="text-premium-gold text-xs tracking-[0.3em] font-bold">ESTRUTURA & COMODIDADES</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-5">
+                    Mais do que uma <span class="gold-gradient">Barbearia</span>
+                </h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Cada detalhe pensado para que sua experiência seja confortável, acessível e memorável.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Item 1 -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-couch text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Ambiente Climatizado & Temático</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Decoração inspirada em Londres com área exclusiva para café.</p>
+                </div>
+                <!-- Item 2 -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300" style="transition-delay: 0.05s;">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-parking text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Estacionamento Gratuito</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Vagas no próprio local e facilidade na rua.</p>
+                </div>
+                <!-- Item 3 -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300" style="transition-delay: 0.1s;">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-wheelchair text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">100% Acessível</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Entrada, estacionamento e banheiro adaptados para cadeirantes.</p>
+                </div>
+                <!-- Item 4 -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300" style="transition-delay: 0.15s;">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-hands-holding-heart text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Espaço Inclusivo & Seguro</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Ambiente acolhedor para crianças, famílias e espaço seguro para o público LGBTQ+ e pessoas trans.</p>
+                </div>
+                <!-- Item 5 -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-credit-card text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Pagamento Facilitado</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Aceitamos cartões de crédito, débito e Pix.</p>
+                </div>
+                <!-- Item 6 - Extra -->
+                <div class="reveal bg-premium-card border border-premium-border rounded-2xl p-7 hover:border-premium-gold/40 transition-colors duration-300" style="transition-delay: 0.25s;">
+                    <div class="w-12 h-12 rounded-lg bg-premium-gold/10 flex items-center justify-center mb-5">
+                        <i class="fas fa-mug-hot text-xl text-premium-gold"></i>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-white mb-2">Café & Hospitalidade</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Um café fresquinho enquanto você espera ou relaxa no atendimento.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ AVALIAÇÕES ============ -->
+    <section id="avaliacoes" class="py-24 bg-premium-black relative overflow-hidden">
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-premium-gold/5 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-premium-gold text-xs tracking-[0.3em] font-bold">DEPOIMENTOS</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-5">
+                    O que Dizem Nossos <span class="gold-gradient">Clientes</span>
+                </h2>
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <span class="font-display text-4xl font-bold text-premium-gold">4,9</span>
+                    <div class="flex flex-col items-start">
+                        <div class="flex star-gold text-lg gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-xs text-gray-400">de 5 estrelas no Google</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carrossel -->
+            <div class="reveal relative max-w-5xl mx-auto">
+                <div class="overflow-hidden">
+                    <div id="carouselTrack" class="carousel-track flex">
+                        <!-- Depoimento 1 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"É uma barbearia que a gente se sente como se estivesse na casa da gente, muito excelente."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">A</div>
+                                    <span class="font-semibold text-white text-sm">Alex Lucena</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 2 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Profissional espetacular! Ambiente TOP!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">A</div>
+                                    <span class="font-semibold text-white text-sm">Adilson De Paiva</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 3 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Ótimo localidade, é um ambiente diferenciado!!!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">W</div>
+                                    <span class="font-semibold text-white text-sm">Wedson Rocha</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 4 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Lugar top, qualidade e atendimento sensacional."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">E</div>
+                                    <span class="font-semibold text-white text-sm">Emanuelle Borba</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 5 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Ótimo profissional, ambiente muito confortável, indico de mais."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">N</div>
+                                    <span class="font-semibold text-white text-sm">Nilton Rafael Costa</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 6 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Ótimo atendimento, ambiente agradável. Parabéns pela equipe."</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">I</div>
+                                    <span class="font-semibold text-white text-sm">Israel Soares</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 7 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Lugar excelente! Sou cliente! Grande profissionalismo e parceiro!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">R</div>
+                                    <span class="font-semibold text-white text-sm">Ramiro Bilek</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Depoimento 8 -->
+                        <div class="carousel-slide min-w-full px-2">
+                            <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 h-full flex flex-col">
+                                <div class="flex star-gold text-sm gap-0.5 mb-5">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="text-gray-300 text-base sm:text-lg leading-relaxed italic flex-grow mb-6">"Atendimento top!"</p>
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 rounded-full bg-premium-gold/20 border border-premium-gold/40 flex items-center justify-center font-display font-bold text-premium-gold">J</div>
+                                    <span class="font-semibold text-white text-sm">Josiéder</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controles -->
+                <div class="flex items-center justify-center gap-4 mt-8">
+                    <button id="prevBtn" class="w-11 h-11 rounded-full border border-premium-border bg-premium-card text-white hover:border-premium-gold hover:text-premium-gold transition-colors flex items-center justify-center" aria-label="Anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <div id="dotsContainer" class="flex items-center gap-2"></div>
+                    <button id="nextBtn" class="w-11 h-11 rounded-full border border-premium-border bg-premium-card text-white hover:border-premium-gold hover:text-premium-gold transition-colors flex items-center justify-center" aria-label="Próximo">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ LOCALIZAÇÃO E CTA FINAL ============ -->
+    <section id="localizacao" class="py-24 bg-gradient-to-b from-premium-black to-[#0F0F11] relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+                <span class="text-premium-gold text-xs tracking-[0.3em] font-bold">VISITE-NOS</span>
+                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-3 mb-5">
+                    Pronto para transformar <span class="gold-gradient">seu visual?</span>
+                </h2>
+                <p class="text-gray-400 leading-relaxed">
+                    Estamos no coração de Santo Antônio da Platina. Agende seu horário ou venha nos fazer uma visita.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch reveal">
+                <!-- Info Card -->
+                <div class="bg-premium-card border border-premium-border rounded-2xl p-8 sm:p-10 flex flex-col">
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-map-marker-alt text-xl text-premium-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white mb-1">Endereço</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Bairro Parque Pavão III<br>Santo Antônio da Platina — PR</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center flex-shrink-0">
+                            <i class="fas fa-clock text-xl text-premium-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white mb-1">Horário de Atendimento</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed">Segunda a Sexta: 09h às 19h<br>Sábado: 09h às 17h<br><span class="text-xs italic">(Consulte feriados e horários especiais)</span></p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-6">
+                        <div class="w-12 h-12 rounded-lg bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-whatsapp text-xl text-premium-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white mb-1">WhatsApp</h3>
+                            <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="text-premium-gold text-sm hover:underline">+55 (43) 99629-5628</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 mb-8">
+                        <div class="w-12 h-12 rounded-lg bg-premium-gold/10 border border-premium-gold/30 flex items-center justify-center flex-shrink-0">
+                            <i class="fab fa-instagram text-xl text-premium-gold"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-display text-lg font-bold text-white mb-1">Instagram</h3>
+                            <a href="https://www.instagram.com/jonashoustbrazilianbarber" target="_blank" rel="noopener" class="text-premium-gold text-sm hover:underline">@jonashoustbrazilianbarber</a>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto flex flex-col gap-3">
+                        <a href="https://maps.google.com/?q=Parque+Pavão+III+Santo+Antônio+da+Platina+PR" target="_blank" rel="noopener" class="btn-gold inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm">
+                            <i class="fas fa-route"></i>
+                            Traçar Rota no Google Maps
+                        </a>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="btn-outline-gold inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-semibold text-xs sm:text-sm">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                            <a href="https://chat.inbarberapp.com/Jonashoustbrazilianbarber" target="_blank" rel="noopener" class="btn-outline-gold inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full font-semibold text-xs sm:text-sm">
+                                <i class="fas fa-mobile-screen-button"></i> App
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Map -->
+                <div class="bg-premium-card border border-premium-border rounded-2xl overflow-hidden min-h-[350px] sm:min-h-[400px] map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3661.337679778258!2d-50.08395892373044!3d-23.295286579123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDE3JzQzLjAiUyA1MMKwMDQnNTIuNSJX!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+                        width="100%" height="100%" style="border:0; min-height: 400px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Localização Jonas Houst"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="bg-premium-black border-t border-premium-border pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-10 mb-12">
+                <!-- Brand -->
+                <div class="md:col-span-1">
+                    <a href="#inicio" class="flex items-center gap-3 mb-5">
+                        <img src="1795977508698.jpg" alt="Logo Jonas Houst Brazilian Barber" class="logo-img">
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display text-lg font-bold tracking-[0.15em] text-white">JONAS HOUST</span>
+                            <span class="text-[9px] tracking-[0.4em] text-premium-gold font-semibold mt-1">BRAZILIAN BARBER</span>
+                        </div>
+                    </a>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-5">
+                        A sofisticação das barbearias de Londres em Santo Antônio da Platina. Tradição, técnica e acolhimento.
+                    </p>
+                    <div class="flex flex-col gap-2">
+                        <a href="https://www.instagram.com/jonashoustbrazilianbarber" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-premium-gold hover:text-premium-gold-light transition-colors">
+                            <i class="fab fa-instagram text-lg"></i>
+                            <span class="text-sm font-medium">@jonashoustbrazilianbarber</span>
+                        </a>
+                        <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-premium-gold hover:text-premium-gold-light transition-colors">
+                            <i class="fab fa-whatsapp text-lg"></i>
+                            <span class="text-sm font-medium">+55 (43) 99629-5628</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Links Rápidos -->
+                <div>
+                    <h4 class="font-display text-sm font-bold text-white uppercase tracking-widest mb-5">Links Rápidos</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#inicio" class="text-gray-400 hover:text-premium-gold transition-colors">Início</a></li>
+                        <li><a href="#historia" class="text-gray-400 hover:text-premium-gold transition-colors">A História</a></li>
+                        <li><a href="#servicos" class="text-gray-400 hover:text-premium-gold transition-colors">Serviços</a></li>
+                        <li><a href="#academia" class="text-gray-400 hover:text-premium-gold transition-colors">Academia</a></li>
+                        <li><a href="#estrutura" class="text-gray-400 hover:text-premium-gold transition-colors">Estrutura</a></li>
+                    </ul>
+                </div>
+
+                <!-- Links Rápidos 2 -->
+                <div>
+                    <h4 class="font-display text-sm font-bold text-white uppercase tracking-widest mb-5">Mais</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#avaliacoes" class="text-gray-400 hover:text-premium-gold transition-colors">Avaliações</a></li>
+                        <li><a href="#localizacao" class="text-gray-400 hover:text-premium-gold transition-colors">Localização</a></li>
+                        <li><a href="https://pay.kiwify.com.br/fd9hGUD" target="_blank" rel="noopener" class="text-gray-400 hover:text-premium-gold transition-colors">Curso de Barbeiro</a></li>
+                        <li><a href="https://chat.inbarberapp.com/Jonashoustbrazilianbarber" target="_blank" rel="noopener" class="text-gray-400 hover:text-premium-gold transition-colors">Agendar via App</a></li>
+                        <li><a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="text-gray-400 hover:text-premium-gold transition-colors">Contato</a></li>
+                    </ul>
+                </div>
+
+                <!-- Horário -->
+                <div>
+                    <h4 class="font-display text-sm font-bold text-white uppercase tracking-widest mb-5">Horário</h4>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex justify-between border-b border-premium-border/50 pb-2">
+                            <span>Seg — Sex</span>
+                            <span class="text-premium-gold font-medium">09h — 19h</span>
+                        </li>
+                        <li class="flex justify-between border-b border-premium-border/50 pb-2">
+                            <span>Sábado</span>
+                            <span class="text-premium-gold font-medium">09h — 17h</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Domingo</span>
+                            <span class="text-gray-500">Fechado</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="gold-divider mb-8"></div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 Jonas Houst | Brazilian Barber. Todos os direitos reservados.</p>
+                <p class="text-center sm:text-right">Feito com <i class="fas fa-heart text-premium-gold mx-1"></i> para Santo Antônio da Platina</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ WHATSAPP FLUTUANTE ============ -->
+    <a href="https://wa.me/5543996295628" target="_blank" rel="noopener" class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#25D366] rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-300" aria-label="WhatsApp">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ===== NAVBAR SCROLL EFFECT =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // ===== MOBILE MENU =====
+        const menuToggle = document.getElementById('menuToggle');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+
+        menuToggle.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            if (mobileMenu.classList.contains('hidden')) {
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            } else {
+                menuIcon.classList.remove('fa-bars');
+                menuIcon.classList.add('fa-times');
+            }
+        });
+
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.classList.remove('fa-times');
+                menuIcon.classList.add('fa-bars');
+            });
+        });
+
+        // ===== INTERSECTION OBSERVER (Reveal Animations) =====
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // ===== CARROSSEL DE AVALIAÇÕES =====
+        const track = document.getElementById('carouselTrack');
+        const slides = document.querySelectorAll('.carousel-slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const dotsContainer = document.getElementById('dotsContainer');
+        const totalSlides = slides.length;
+        let currentIndex = 0;
+        let autoplayInterval;
+
+        // Criar dots
+        for (let i = 0; i < totalSlides; i++) {
+            const dot = document.createElement('button');
+            dot.classList.add('w-2.5', 'h-2.5', 'rounded-full', 'bg-premium-border', 'transition-all', 'duration-300', 'hover:bg-premium-gold/60');
+            dot.setAttribute('aria-label', `Ir para depoimento ${i + 1}`);
+            dot.addEventListener('click', () => goToSlide(i));
+            dotsContainer.appendChild(dot);
+        }
+        const dots = dotsContainer.querySelectorAll('button');
+
+        function updateCarousel() {
+            track.style.transform = `translateX(-${currentIndex * 100}%)`;
+            dots.forEach((dot, i) => {
+                if (i === currentIndex) {
+                    dot.classList.add('dot-active');
+                    dot.classList.remove('bg-premium-border');
+                } else {
+                    dot.classList.remove('dot-active');
+                    dot.classList.add('bg-premium-border');
+                }
+            });
+        }
+
+        function goToSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+            resetAutoplay();
+        }
+
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        nextBtn.addEventListener('click', () => { nextSlide(); resetAutoplay(); });
+        prevBtn.addEventListener('click', () => { prevSlide(); resetAutoplay(); });
+
+        // Autoplay
+        function startAutoplay() {
+            autoplayInterval = setInterval(nextSlide, 5000);
+        }
+        function resetAutoplay() {
+            clearInterval(autoplayInterval);
+            startAutoplay();
+        }
+        startAutoplay();
+
+        // Pausar ao passar o mouse
+        const carouselWrapper = track.closest('.reveal');
+        if (carouselWrapper) {
+            carouselWrapper.addEventListener('mouseenter', () => clearInterval(autoplayInterval));
+            carouselWrapper.addEventListener('mouseleave', startAutoplay);
+        }
+
+        // Suporte a toque (swipe)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        track.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+            clearInterval(autoplayInterval);
+        }, { passive: true });
+        track.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            startAutoplay();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            if (touchEndX < touchStartX - swipeThreshold) {
+                nextSlide();
+            } else if (touchEndX > touchStartX + swipeThreshold) {
+                prevSlide();
+            }
+        }
+
+        // Inicializar
+        updateCarousel();
+
+        // ===== SMOOTH SCROLL PARA LINKS INTERNOS =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#' || href === '') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset - offset;
+                    window.scrollTo({ top: targetPosition, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
